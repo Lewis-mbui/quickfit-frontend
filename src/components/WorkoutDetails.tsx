@@ -1,3 +1,4 @@
+import { formatDistanceToNow } from "date-fns";
 import useWorkouts from "../hooks/useWorkouts";
 import type Workout from "../types/Workout";
 
@@ -38,8 +39,12 @@ const WorkoutDetails = ({ workout }: Props) => {
         <strong>Reps: </strong>
         {workout.reps}
       </p>
-      <p>{workout.createdAt}</p>
-      <span onClick={handleClick}>delete</span>
+      <p>
+        {formatDistanceToNow(new Date(workout.createdAt), { addSuffix: true })}
+      </p>
+      <span className="material-symbols-outlined" onClick={handleClick}>
+        delete
+      </span>
     </div>
   );
 };
