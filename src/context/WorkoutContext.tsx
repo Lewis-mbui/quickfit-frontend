@@ -12,7 +12,8 @@ interface State {
 
 type Action =
   | { type: "SET_WORKOUTS"; workouts: Workout[] }
-  | { type: "CREATE_WORKOUT"; workout: Workout };
+  | { type: "CREATE_WORKOUT"; workout: Workout }
+  | { type: "DELETE_WORKOUT"; id: string };
 
 const reducer = (state: State, action: Action): State => {
   switch (action.type) {
@@ -20,6 +21,11 @@ const reducer = (state: State, action: Action): State => {
       return { ...state, workouts: action.workouts };
     case "CREATE_WORKOUT":
       return { ...state, workouts: [action.workout, ...state.workouts] };
+    case "DELETE_WORKOUT":
+      return {
+        ...state,
+        workouts: state.workouts.filter((w) => w._id !== action.id),
+      };
     default:
       return state;
   }

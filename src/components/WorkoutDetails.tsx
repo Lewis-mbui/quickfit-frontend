@@ -1,3 +1,4 @@
+import useWorkouts from "../hooks/useWorkouts";
 import type Workout from "../types/Workout";
 
 interface Props {
@@ -5,6 +6,23 @@ interface Props {
 }
 
 const WorkoutDetails = ({ workout }: Props) => {
+  const { dispatch } = useWorkouts();
+
+  const handleClick = async () => {
+    const response = await fetch(
+      "http://localhost:4000/api/workouts/" + workout._id,
+      {
+        method: "DELETE",
+      },
+    );
+
+    const deletedWorkout = await response.json();
+
+    if (response.ok) {
+      dispatch({ type: "DELETE_WORKOUT", id: deletedWorkout._id });
+    }
+  };
+
   return (
     <div className="workout-details">
       <h4>{workout.title}</h4>
@@ -21,6 +39,7 @@ const WorkoutDetails = ({ workout }: Props) => {
         {workout.reps}
       </p>
       <p>{workout.createdAt}</p>
+      <span onClick={handleClick}>delete</span>
     </div>
   );
 };
