@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type Workout from "../types/Workout";
 import WorkoutDetails from "../components/WorkoutDetails";
+import WorkoutForm from "../components/WorkoutForm";
 
 const Homepage = () => {
   const [workouts, setWorkouts] = useState<Workout[] | null>(null);
@@ -26,6 +27,7 @@ const Homepage = () => {
             return <WorkoutDetails key={workout._id} workout={workout} />;
           })}
       </div>
+      <WorkoutForm />
     </div>
   );
 };
