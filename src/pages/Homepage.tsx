@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type Workout from "../types/Workout";
 import WorkoutDetails from "../components/WorkoutDetails";
 import WorkoutForm from "../components/WorkoutForm";
+import useWorkouts from "../hooks/useWorkouts";
 
 const Homepage = () => {
-  const [workouts, setWorkouts] = useState<Workout[] | null>(null);
+  const {
+    state: { workouts },
+    dispatch,
+  } = useWorkouts();
 
   useEffect(() => {
     const fetchWorkouts = async () => {
@@ -12,7 +16,7 @@ const Homepage = () => {
       const workouts = (await response.json()) as Workout[];
 
       if (response.ok) {
-        setWorkouts(workouts);
+        dispatch({ type: "SET_WORKOUTS", workouts });
       }
     };
 

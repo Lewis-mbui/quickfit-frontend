@@ -1,6 +1,8 @@
 import { useState } from "react";
+import useWorkouts from "../hooks/useWorkouts";
 
 const WorkoutForm = () => {
+  const { dispatch } = useWorkouts();
   const [title, setTitle] = useState("");
   const [load, setLoad] = useState("");
   const [reps, setReps] = useState("");
@@ -31,6 +33,7 @@ const WorkoutForm = () => {
       setReps("");
       setError("");
       console.log("new workout added", newWorkout);
+      dispatch({ type: "CREATE_WORKOUT", workout: newWorkout });
     }
   };
 
