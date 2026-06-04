@@ -7,6 +7,7 @@ const WorkoutForm = () => {
   const [load, setLoad] = useState("");
   const [reps, setReps] = useState("");
   const [error, setError] = useState("");
+  const [emptyFields, setEmptyFields] = useState<string[]>([]);
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -21,10 +22,11 @@ const WorkoutForm = () => {
       },
     });
 
-    const newWorkout = await response.json();
+    const json = await response.json();
 
     if (!response.ok) {
-      setError(newWorkout.error);
+      setError(json.error);
+      setEmptyFields(json.emptyFields);
     }
 
     if (response.ok) {
@@ -32,8 +34,9 @@ const WorkoutForm = () => {
       setLoad("");
       setReps("");
       setError("");
-      console.log("new workout added", newWorkout);
-      dispatch({ type: "CREATE_WORKOUT", workout: newWorkout });
+      setEmptyFields([]);
+      console.log("new workout added", json);
+      dispatch({ type: "CREATE_WORKOUT", workout: json });
     }
   };
 
@@ -46,6 +49,7 @@ const WorkoutForm = () => {
         type="text"
         onChange={(e) => setTitle(e.target.value)}
         value={title}
+        className={emptyFields.includes("title") ? "error" : ""}
       />
       <label htmlFor="load">Load (in kg):</label>
       <input
@@ -53,6 +57,7 @@ const WorkoutForm = () => {
         type="number"
         onChange={(e) => setLoad(e.target.value)}
         value={load}
+        className={emptyFields.includes("load") ? "error" : ""}
       />
       <label htmlFor="reps">Reps:</label>
       <input
@@ -60,6 +65,7 @@ const WorkoutForm = () => {
         type="number"
         onChange={(e) => setReps(e.target.value)}
         value={reps}
+        className={emptyFields.includes("reps") ? "error" : ""}
       />
       <button>Add Workout</button>
       {error && <div className="error">{error}</div>}
