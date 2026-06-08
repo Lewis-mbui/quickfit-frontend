@@ -41,6 +41,8 @@ interface Props {
 export const AuthContextProvider = ({ children }: Props) => {
   const [state, dispatch] = useReducer(reducer, { user: null });
 
+  console.log("AuthContext state: ", state);
+
   return (
     <AuthContext.Provider value={{ state, dispatch }}>
       {children}
