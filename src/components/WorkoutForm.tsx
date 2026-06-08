@@ -1,8 +1,12 @@
 import { useState } from "react";
 import useWorkouts from "../hooks/useWorkouts";
+import useAuth from "../hooks/useAuth";
 
 const WorkoutForm = () => {
   const { dispatch } = useWorkouts();
+  const {
+    state: { user },
+  } = useAuth();
   const [title, setTitle] = useState("");
   const [load, setLoad] = useState("");
   const [reps, setReps] = useState("");
@@ -12,6 +16,10 @@ const WorkoutForm = () => {
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (!user) {
+      setError("You must be logged in");
+      return;
+    }
     const workout = { title, load, reps };
 
     const response = await fetch("http://localhost:4000/api/workouts/", {
@@ -19,6 +27,7 @@ const WorkoutForm = () => {
       body: JSON.stringify(workout),
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${user.token}`,
       },
     });
 
