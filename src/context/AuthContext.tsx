@@ -1,5 +1,6 @@
 import {
   createContext,
+  useEffect,
   useReducer,
   type Dispatch,
   type ReactNode,
@@ -40,6 +41,15 @@ interface Props {
 
 export const AuthContextProvider = ({ children }: Props) => {
   const [state, dispatch] = useReducer(reducer, { user: null });
+
+  useEffect(() => {
+    const saved = localStorage.getItem("user");
+
+    if (!saved) return;
+
+    const user = JSON.parse(saved) as User;
+    dispatch({ type: "LOGIN", user });
+  }, []);
 
   console.log("AuthContext state: ", state);
 
