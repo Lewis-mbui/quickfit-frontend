@@ -7,6 +7,12 @@ const NavBar = () => {
         <Link to="/">
           <h1>QuickFit</h1>
         </Link>
+        <nav>
+          <div>
+            <Link to="/login">Login</Link>
+            <Link to="/signup">Signup</Link>
+          </div>
+        </nav>
       </div>
     </header>
   );
