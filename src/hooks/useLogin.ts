@@ -1,9 +1,11 @@
 import { useState } from "react";
 import useAuth from "./useAuth";
+import { useNavigate } from "react-router-dom";
 
 const useLogin = () => {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
   const {dispatch} = useAuth();
 
   const login = async (email: string, password: string) => {
@@ -30,6 +32,7 @@ const useLogin = () => {
 
       // update the auth context
       dispatch({type: 'LOGIN', user: json});
+      navigate('/');
     }
   };
 
